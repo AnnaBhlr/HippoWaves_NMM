@@ -128,24 +128,3 @@ complete runs.
   <https://github.com/NeuroanatomyAndConnectivity/gradient_analysis/blob/master/gradient_data/templates/hcp.embed.all.179.lh.dscalar.nii>
   (The companion mesh `Q1-Q6_R440.L.midthickness.32k_fs_LR.surf.gii` in that
   folder is from the same repo's `gradient_data/templates/`.)
-
-## ⚠️ Before publishing / running — required fixes
-
-The **simulations** and the **`FlowPotential` analysis** are clone-and-run: all
-input data are included under `data/` and `resampling_principal_gradient/`, and
-both simulation runners build their EDR coupling matrices on the fly (no
-precomputed coupling files needed). Only the figure scripts still need attention:
-
-1. **Remaining machine-specific paths.** Input-data paths have already been
-   repointed to this repo's `data/` (and `resampling_principal_gradient/`)
-   folders. Two kinds of absolute paths were intentionally left and still need
-   setting for your machine:
-   - **Output directories.** The two simulation runners and the
-     `FlowPotential` analysis now use the repo-local `output/` folder by default
-     (sims write `output/<timestamp>/...`; the analysis reads those subfolders).
-     The **MATLAB figure scripts** (`figures/*.m`) still read simulation/analysis
-     output from, and save figures to, machine-specific locations (e.g. the iCloud
-     `manuscript_HippoWaves/...` paths). Point those at `output/` (or wherever your
-     results live) before running them.
-   - **MATLAB toolbox `addpath` lines** — point them at your local installs of the
-     toolboxes listed under **Dependencies → MATLAB** above.
